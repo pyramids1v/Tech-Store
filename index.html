@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر التقنية - أجهزة الكمبيوتر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            background-attachment: fixed;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff006e 0%, #8338ec 50%, #3a86ff 100%);
+            color: white;
+            padding: 3rem 0;
+            box-shadow: 0 5px 30px rgba(255, 0, 110, 0.5);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 0, 110, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 0, 110, 0.8), 0 0 30px rgba(131, 56, 236, 0.6); }
+            to { text-shadow: 0 0 30px rgba(255, 0, 110, 1), 0 0 40px rgba(131, 56, 236, 0.8); }
+        }
+
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(255, 0, 110, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff006e;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 1.2rem 0;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0.5rem 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #3a86ff;
+            font-weight: 700;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff006e;
+            text-shadow: 0 0 10px rgba(255, 0, 110, 0.8);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.15), rgba(131, 56, 236, 0.15), rgba(58, 134, 255, 0.15)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a1a2e" width="1200" height="600"/><circle cx="200" cy="100" r="3" fill="%23ff006e" opacity="0.5"/><circle cx="800" cy="300" r="2" fill="%233a86ff" opacity="0.5"/><circle cx="400" cy="500" r="2.5" fill="%238338ec" opacity="0.5"/></svg>');
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+            margin-bottom: 4rem;
+            border-radius: 20px;
+            margin: 2rem;
+            box-shadow: 0 10px 50px rgba(255, 0, 110, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 20px rgba(255, 0, 110, 0.8);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 25px rgba(255, 0, 110, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 35px rgba(255, 0, 110, 0.7);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ff006e, #8338ec, #3a86ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(255, 0, 110, 0.2);
+            transition: all 0.4s;
+            text-align: center;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #ff006e, #8338ec, #3a86ff);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(255, 0, 110, 0.5);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 110, 0.8));
+        }
+
+        .product-card h3 {
+            color: #3a86ff;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(58, 134, 255, 0.5);
+        }
+
+        .product-card p {
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(255, 0, 110, 0.4);
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 0, 110, 0.7);
+        }
+
+        .features {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(22, 33, 62, 0.8));
+            padding: 4rem 0;
+            margin: 4rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(131, 56, 236, 0.3);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(131, 56, 236, 0.1));
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(58, 134, 255, 0.2);
+            transition: all 0.4s;
+            text-align: center;
+            border: 2px solid rgba(58, 134, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #8338ec;
+            box-shadow: 0 15px 50px rgba(131, 56, 236, 0.5);
+        }
+
+        .service-card h3 {
+            color: #ff006e;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(255, 0, 110, 0.5);
+        }
+
+        .service-card p {
+            color: #c0c0c0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .service-icon {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 110, 0.8));
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(10, 10, 10, 0.5);
+            border-radius: 15px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            border-color: #ff006e;
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 15px rgba(58, 134, 255, 0.8));
+        }
+
+        .feature-item h3 {
+            color: #3a86ff;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+            text-shadow: 0 0 10px rgba(58, 134, 255, 0.5);
+        }
+
+        .feature-item p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #ff006e;
+            box-shadow: 0 -5px 30px rgba(255, 0, 110, 0.3);
+        }
+
+        footer h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        footer p {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info {
+            margin-top: 1.5rem;
+        }
+
+        .contact-info a {
+            color: #3a86ff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #ff006e;
+            text-shadow: 0 0 10px rgba(255, 0, 110, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>💻 متجر التقنية</h1>
+            <p>وجهتك الأولى لأحدث أجهزة الكمبيوتر وملحقاتها</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#products">المنتجات</a></li>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#features">لماذا نحن</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h2>أحدث أجهزة الكمبيوتر بأفضل الأسعار</h2>
+        <p>جودة عالية | ضمان شامل | خدمة ما بعد البيع</p>
+        <a href="#products" class="btn">تصفح المنتجات</a>
+    </section>
+
+    <section id="products" class="container">
+        <h2 class="section-title">منتجاتنا المميزة</h2>
+        <div class="products">
+            <div class="product-card">
+                <div class="product-icon">🖥️</div>
+                <h3>كمبيوتر مكتبي</h3>
+                <p>جهاز كمبيوتر مكتبي بمعالج Core i7 وكارت شاشة RTX 3060</p>
+                <div class="price">12,500 جنيه</div>
+                <button class="buy-btn">اطلب الآن</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">💻</div>
+                <h3>لاب توب جيمنج</h3>
+                <p>لاب توب للألعاب بمعالج Core i9 وشاشة 144Hz</p>
+                <div class="price">25,000 جنيه</div>
+                <button class="buy-btn">اطلب الآن</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">⌨️</div>
+                <h3>لوحة مفاتيح ميكانيكية</h3>
+                <p>لوحة مفاتيح احترافية للألعاب مع إضاءة RGB</p>
+                <div class="price">1,800 جنيه</div>
+                <button class="buy-btn">اطلب الآن</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🖱️</div>
+                <h3>ماوس جيمنج</h3>
+                <p>ماوس بدقة عالية 16000 DPI مع إضاءة قابلة للتخصيص</p>
+                <div class="price">950 جنيه</div>
+                <button class="buy-btn">اطلب الآن</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🖥️</div>
+                <h3>شاشة جيمنج</h3>
+                <p>شاشة 27 بوصة بتقنية 4K ومعدل تحديث 165Hz</p>
+                <div class="price">8,500 جنيه</div>
+                <button class="buy-btn">اطلب الآن</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🎧</div>
+                <h3>سماعة احترافية</h3>
+                <p>سماعة رأس للألعاب مع ميكروفون وصوت محيطي 7.1</p>
+                <div class="price">1,200 جنيه</div>
+                <button class="buy-btn">اطلب الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">لماذا تختارنا؟</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <h3>ضمان شامل</h3>
+                    <p>جميع منتجاتنا مع ضمان لمدة عامين على الأقل</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚚</div>
+                    <h3>توصيل سريع</h3>
+                    <p>توصيل مجاني لجميع المحافظات خلال 48 ساعة</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <h3>أسعار منافسة</h3>
+                    <p>أفضل الأسعار في السوق مع عروض خاصة مستمرة</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔧</div>
+                    <h3>صيانة مجانية</h3>
+                    <p>خدمة صيانة مجانية طوال فترة الضمان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="container" style="margin-top: 5rem;">
+        <h2 class="section-title">خدماتنا الإضافية</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>تجميع الأجهزة</h3>
+                <p>نقوم بتجميع جهاز الكمبيوتر الخاص بك حسب احتياجاتك وميزانيتك مع اختيار أفضل القطع المتوافقة</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>صيانة وإصلاح</h3>
+                <p>خدمة صيانة وإصلاح شاملة لجميع أنواع الأجهزة مع فريق فنيين محترفين وقطع غيار أصلية</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💾</div>
+                <h3>استرجاع البيانات</h3>
+                <p>خدمة احترافية لاسترجاع البيانات المفقودة من الهارد ديسك والفلاشات مع ضمان السرية التامة</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>حماية من الفيروسات</h3>
+                <p>تثبيت وتفعيل برامج الحماية الأصلية وتنظيف الأجهزة من الفيروسات والبرامج الضارة</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⬆️</div>
+                <h3>ترقية الأجهزة</h3>
+                <p>ترقية مكونات جهازك القديم بأحدث القطع لتحسين الأداء بأقل تكلفة ممكنة</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>استشارات تقنية</h3>
+                <p>نقدم استشارات مجانية لمساعدتك في اختيار الجهاز أو القطع المناسبة لاحتياجاتك</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h3>تواصل معنا</h3>
+            <div class="contact-info">
+                <p>📞 الهاتف: 01001234567</p>
+                <p>📧 البريد الإلكتروني: <a href="mailto:contact@techstore-eg.com">contact@techstore-eg.com</a></p>
+                <p>📍 العنوان: 45 شارع فيصل، الجيزة، مصر</p>
+                <p>🕒 مواعيد العمل: السبت - الخميس (10 صباحاً - 10 مساءً)</p>
+            </div>
+            <p style="margin-top: 2rem;">&copy; 2025 متجر التقنية - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+</body>
+</html>
